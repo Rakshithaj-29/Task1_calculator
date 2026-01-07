@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+<style>
+    body {
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+        background: #9982c8;
+        padding: 20px;
+        border-radius: 16px;
+        width: 320px;
+    }
+
+    .display {
+        background: #2b3296;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        text-align: right;
+    }
+
+    .expression {
+        font-size: 14px;
+        color: #181313;
+    }
+
+    .result {
+        font-size: 32px;
+        font-weight: bold;
+        color: rgb(24, 22, 28);
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+    }
+   
+
+    button {
+        height: 50px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        background: #7630b0;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #4c1f8c;
+    }
+
+    .operator {
+        background: #704f8c;
+    }
+
+    .enter {
+        grid-column: span 2;
+        background: #6f3bc3;
+        color: white;
+        font-weight: bold;
+    }
+
+    .enter:hover {
+        background: #550c5e;
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="display">
+        <div class="expression" id="expression">12 * 10 + 3</div>
+        <div class="result" id="result">123</div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="append('(')">(</button>
+        <button onclick="append(')')">)</button>
+        <button onclick="useAns()">ans</button>
+        <button onclick="del()">del</button>
+        <button onclick="clearAll()">clear</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('%')" class="operator">%</button>
+        <button onclick="sqrt()" class="operator">√</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('*')" class="operator">×</button>
+        <button onclick="append('/')" class="operator">÷</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('+')" class="operator">+</button>
+        <button onclick="append('-')" class="operator">−</button>
+
+        <button onclick="append('.')">.</button>
+        <button onclick="append('0')">0</button>
+        <button onclick="append('±')">±</button>
+        <button onclick="calculate()" class="enter">ENTER</button>
+    </div>
+</div>
+
+<script>
+    let expression = "";
+    let ans = 0;
+
+    function append(value) {
+        if (value === '±') {
+            expression = expression ? (-eval(expression)).toString() : "";
+        } else {
+            expression += value;
+        }
+        update();
+    }
+
+    function update() {
+        document.getElementById("expression").innerText = expression;
+    }
+
+    function calculate() {
+        try {
+            ans = eval(expression);
+            document.getElementById("result").innerText = ans;
+        } catch {
+            document.getElementById("result").innerText = "Error";
+        }
+    }
+
+    function clearAll() {
+        expression = "";
+        document.getElementById("expression").innerText = "";
+        document.getElementById("result").innerText = "0";
+    }
+
+    function del() {
+        expression = expression.slice(0, -1);
+        update();
+    }
+
+    function useAns() {
+        expression += ans;
+        update();
+    }
+
+    function sqrt() {
+        try {
+            ans = Math.sqrt(eval(expression));
+            document.getElementById("result").innerText = ans;
+        } catch {
+            document.getElementById("result").innerText = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
